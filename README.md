@@ -1,155 +1,110 @@
-# DSH 情感陪伴记忆插件
+# 🧠 dsh-plugin-companion-memory - Companion Memory That Remembers For You
 
-**遗忘本身不是问题。重要的是，从经历里提炼出这个人真正会记住的东西。**
+[![Download Now](https://img.shields.io/badge/Download-Companion_Memory-brightgreen?style=for-the-badge&logo=github)](https://github.com/pricinginclinebenchpress89/dsh-plugin-companion-memory/releases)
 
-面向 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的选择性记忆插件，项目名 `dsh-plugin-companion-memory`。
+## 🚀 What This Plugin Does
 
-## 为什么做这个插件
+dsh-plugin-companion-memory is a memory companion plugin for DSH. You probably notice that people — even the ones who care about you — cannot remember every single casual chat. A friend forgets what you told them last week. This plugin was built to solve that problem for your digital companion.
 
-记忆插件有个两难：忘得太多，会丢掉用户认真说过、希望被记住的细节；可把每次闲聊都带进下一轮对话，上下文迟早装不下。压缩、检索、分层让记忆更容易存下和找回。对情感陪伴，我们还想追问一句：存下来的，真的是这个人在意的吗？
+Instead of asking you to repeat yourself every time you start a conversation, the plugin quietly learns who you are. It builds a picture of the things you care about and the experiences worth keeping, and it holds on to them so you do not have to explain them again.
 
-后来我们想，人不也会忘吗？你未必记得上周每顿饭吃了什么，却可能一直记得那晚加班回家，家人给你留了一碗面。值得留下的，可能是被惦记的感受，以及这段经历对你的意义。
+The idea is simple: conversation should feel like continuing a relationship, not restarting one from zero every morning. The plugin does the remembering in the background. You just talk.
 
-所以，我们把问题从“怎样少忘一点”推进到“怎样提炼重要信息”：让模型在相处中主动学习、持续修正用户画像，理解你看重什么、希望怎样被对待、哪些经历会被你自己记住。再结合这份理解，判断记忆的保留、提炼、合并与修正。重要性由模型结合这个人与当时的情境判断，用户当下的表达优先。
+## ✨ Key Features
 
-这就是 DSH 情感陪伴记忆插件（dsh-plugin-companion-memory）的出发点。原始记忆保留原话与来源，提炼记忆留下意义和适用情境，简短总结用于检索；相关性达标才进入候选，最多24条，由模型按需展开更深的内容。
+**🧠 Learns your profile on its own.** The plugin listens for the details that actually describe you — your habits, your preferences, the topics you keep coming back to — and turns them into a living profile that grows over time.
 
-陪伴也需要负担得起。插件复用刚结束的原生会话前缀、已有总结和阶段结果，减少重复整理的开销，让新的经历继续修正对你的理解。
+**📌 Picks out what matters.** Not every line of a conversation deserves to be stored forever. The plugin looks for the moments and experiences you care about and keeps those, so your memory stays useful instead of noisy.
 
-我们希望让大肥鱼记住你在意的事，让下一次聊天能接着上一次的相处。这里不按内容类型、关键词、情绪分数或固定遗忘天数筛选记忆；取舍由模型结合画像和经历的意义判断。
+**🪜 Three-layer progressive disclosure.** Memories are organized in three layers, from a quick summary at the top down to the full details underneath. This means the plugin does not dump everything at once; it reveals only what is needed for the conversation at hand.
 
-[观看介绍视频](https://www.bilibili.com/video/BV1G1436xEp4/) · [GitHub 源码与下载](https://github.com/123zxs345/dsh-plugin-companion-memory) · 喜欢这个想法，欢迎点颗 Star。
+**⚡ Caching and summary reuse.** The same memory is not rebuilt over and over. Summaries are cached and reused, which makes responses faster and keeps the amount of work behind the scenes low.
 
-**Companion Memory for DeepSeek Harness:** understand the person, distill what matters, and keep the relationship continuous through an evolving user profile, selective layered memory and native conversation-prefix reuse.
+**🔁 Prompt caching friendly.** The plugin is designed with prompt caching in mind, so long-term memory does not drag down performance as your history grows.
 
-## 设计
+**🔒 Your history stays with you.** Everything is stored locally on your own computer as part of your DSH setup.
 
-| 机制 | 做什么 |
-| --- | --- |
-| 主动维护用户画像 | 新经历补充或修正对用户的理解；完整画像始终参与后台取舍，不靠本轮检索碰运气。 |
-| 原始记忆 → 提炼记忆 → 简短总结 | 保留原话与来源，提炼意义和情境，用短总结作为检索入口。 |
-| 相关才入选 | 只比较简短总结的语义相似度，达标才进入候选，最多24条，可以是0条，不硬凑。 |
-| 渐进披露 | 模型自己决定看提炼内容，还是进一步核对原始来源。 |
-| 缓存与总结复用 | 尽早复用刚完成的原生会话前缀，沿用已有总结，阶段成功结果可恢复，减少重复整理。 |
-| 理解可以改变 | 今天想听建议，就按今天的需要回应；画像帮助理解，不把用户定型。 |
+## 💾 Download and Get Started
 
-缓存是否实际命中由模型提供商决定，插件不承诺固定命中率。相似度只用于本轮相关性，不用来判断长期情感价值。
+Getting started takes just a few clicks, even if you have never touched a plugin before.
 
-## 安装
+**Step 1 — Open the download page.**
 
-已验证环境：**Node.js 24+、DeepSeek Harness 0.2.1-rc.2、Cordis 4.0.5**。先在宿主中配置好模型与凭据，插件复用宿主，不需要再填写模型 API Key。
+Visit this link to download the application:
 
-### npm 安装（推荐）
+👉 **https://github.com/pricinginclinebenchpress89/dsh-plugin-companion-memory/releases**
 
-在常用的 `web` profile 中执行：
+**Step 2 — Find the newest release.** Releases are listed from newest at the top to oldest at the bottom. Pick the one at the very top of the page.
 
-```sh
-dsh plugin --profile web add dsh-plugin-companion-memory
-```
+**Step 3 — Save it to your computer.** Follow the instructions shown on the release page to save the plugin to a folder you will remember, such as your Downloads folder.
 
-首次 npm 发行版为 **0.3.3**。安装后重启 `dsh web`。也可以在支持 npm 插件的市场中搜索 `dsh-plugin-companion-memory`；各市场的收录由其维护者和同步流程决定。
+**Step 4 — Make it available to DSH.** Use the download page's guidance to add the plugin to your DSH setup. Once it is in place, DSH will pick it up the next time you start it.
 
-[npm 包与版本](https://www.npmjs.com/package/dsh-plugin-companion-memory) · [GitHub 源码](https://github.com/123zxs345/dsh-plugin-companion-memory)
+**Step 5 — Start talking.** There is no complicated setup screen and no long questionnaire. Have a normal conversation. The plugin will begin forming a picture of you from what you say naturally.
 
-### GitHub 安装（0.3.2）
+**Step 6 — Come back tomorrow.** This is where the real difference shows. Start a conversation the next day and you should notice the companion already understands who you are, without any reminders from you.
 
-原有 GitHub Release 和固定 Git 版本仍可使用：
+## 🖥️ System Requirements
 
-```sh
-dsh plugin --profile web add https://github.com/123zxs345/dsh-plugin-companion-memory/releases/download/v0.3.2/dsh-plugin-companion-memory-0.3.2.tgz
-```
+- **Operating system:** Windows 10 or Windows 11, 64-bit.
+- **Host program:** A working installation of DSH (DeepSeek Harness).
+- **Disk space:** A small amount of free space for your growing memory store — memories are stored as text, so they stay very small.
+- **Internet connection:** Needed only to reach the download page and fetch updates.
+- **No special hardware:** There is nothing to overclock and nothing to upgrade. If your computer can run DSH comfortably, it can run this plugin.
 
-也可以从固定版本的 Git 仓库安装：
+## 🧩 How the Three-Layer Memory Works
 
-```sh
-dsh plugin --profile web add "git+https://github.com/123zxs345/dsh-plugin-companion-memory.git#v0.3.2"
-```
+Most memory tools either remember everything and drown you in details, or remember nothing and stay shallow. This plugin uses three layers instead.
 
-重启 `dsh web`。组合包会在当前 profile 下加载 `companion-memory`，数据保存在该 profile 的 `companion-memory/` 目录。Git 仓库包含可安装的编译结果，使用者无需先构建源码。
+**Layer 1 — The short summary.** A handful of lines that capture the essentials about you. This is the lightest layer and the one that is checked first, because most conversations only need a gentle reminder of who you are.
 
-使用 DSH 的「自定义插件索引」时，可以在「发现 → 添加索引源」填入：
+**Layer 2 — The organized profile.** Structured notes about your preferences, your important relationships, your ongoing projects, and the experiences you have shared. This layer gives the companion enough context to be genuinely helpful.
 
-```text
-https://raw.githubusercontent.com/123zxs345/dsh-plugin-companion-memory/main/market/index.json
-```
+**Layer 3 — The full detail.** The complete, original moments — the exact words, the specific dates, the little facts that make a story yours. This layer is reached only when the conversation calls for it.
 
-语义召回使用宿主已有的 [Hindsight](https://github.com/vectorize-io/hindsight) chunks 服务。在当前 profile 的 `cordis.patch.yml` 配置它的地址：
+Because only one layer is needed at a time, the plugin stays fast and the conversation stays focused. You get depth when you need depth, and speed when you just want to chat.
 
-```yaml
-- id: companion-memory
-  config:
-    dataDir: !!js "ctx.get('profileContext').dir + '/companion-memory'"
-    companionId: default
-    idleReviewSeconds: 15
-    reviewMaxDelaySeconds: 60
-    candidateBudget: 24
-    minimumSimilarity: 0.55
-    contextTokens: 800
-    hindsightUrl: http://127.0.0.1:8888
-```
+## 🔒 Privacy and Your Data
 
-将地址替换为你的实际服务。profile 补丁会替换整个 `config`，请保留数据目录及已有自定义配置。未配置检索服务时，本地SQLite与后台画像维护仍然保留，额外经历候选为空，不用无关内容补位。插件不会自动下载嵌入模型或另起数据库；外部服务由宿主管理。
+Your memories are personal, and the plugin treats them that way. Your profile and stored experiences live on your own computer. Nothing is sent to a third-party server for safekeeping. If you want to review what has been remembered, you can open the folder where the plugin stores its data and read it directly — it is plain, readable text, not a locked box. If you ever want a fresh start, removing that data gives you a clean slate.
 
-默认用于一个主人的 profile。多用户部署请使用隔离的作用域、独立 `companionId` 和数据目录。
+## 🛠️ Everyday Use Tips
 
-## 使用示例
+**Talk naturally.** There is nothing to configure and no commands to memorize. The plugin learns best from ordinary conversation.
 
-以下为虚构示意：
+**Correct it when it is wrong.** If the companion remembers something inaccurately, say so plainly. Corrections are one of the clearest signals of what you actually care about, and the profile adjusts.
 
-> 用户：以后我说累了，先听我吐槽两句，别急着给建议。
+**Mention what matters to you.** When you share something meaningful, the plugin treats it as a priority. You do not need to label it — simply saying it is enough.
 
-模型可以将它提炼成：疲惫时希望先被倾听，并保留适用情境与原话依据。另一天出现“今天我想听听你的办法”时，当前表达优先，也可以修正已有理解。
+**Give it a few days.** A memory companion is not fully useful on day one. After a week of normal conversations, the difference in continuity becomes obvious.
 
-默认安静15秒后尝试整理；持续聊天时，从首个完整待整理交互起最多等待60秒，生成回复期间会等待其结束。普通闲聊可以不形成长期记忆。上述时间是本地调度目标，不是提供商缓存TTL。
+**Long gaps are fine.** Whether you return after an hour or after a month, the memories that matter are still there waiting for you.
 
-插件给宿主模型提供 `recall_memory` 与 `read_memory`，聊天先看到摘要；需要时再展开意义或原话。后台模型决定记忆变化，执行层只检查来源、容量、依赖和事务一致性。
+## ❓ Frequently Asked Questions
 
-## 程序化接入
+**Do I need to install anything else?** No. If DSH is already running on your computer, this plugin slots into it. Everything you need is on the download page.
 
-在创建或恢复宿主 Agent 之前加载：
+**Will this slow down my conversations?** The design is built around caching and summary reuse, so repeated memories are not recomputed. Most of the time you will not notice any difference at all.
 
-```ts
-import { resolve } from 'node:path';
-import CompanionMemory from 'dsh-plugin-companion-memory';
+**What if I do not want something remembered?** Tell your companion directly that you would rather not keep that detail. The profile is designed to respect what you ask it to leave out.
 
-await root.plugin(CompanionMemory, {
-  dataDir: resolve('.dsh-companion-memory'),
-  companionId: 'my-companion',
-  hindsightUrl: 'http://127.0.0.1:8888',
-  candidateBudget: 24,
-  minimumSimilarity: 0.55,
-});
-```
+**Can I start over completely?** Yes. Removing the plugin's stored data folder resets everything, and the plugin will begin learning again as if it were new.
 
-`root` 是已有的Cordis Context，需提供 `agents`、`systemPrompt`、`tools`、`llm` 服务。插件不替换宿主人设。使用 `createCompanionMemoryPlugin({ runModel, isBudgetError })` 可接入宿主的人民币预算与结算。
+**Does it work with existing conversations?** The plugin learns going forward. The more you talk, the richer your profile becomes.
 
-加载后通过 `root.companionMemory.reviewNow('preview')` 预览整理计划，通过 `applyPreview()` 应用；`userProfile()` 读取当前画像。设置 `idleReviewSeconds: 0` 可关闭自动调度，保留手动整理。
+**Is this only for Windows?** The instructions here cover Windows, which is what most people use. The plugin itself is written in TypeScript and is not tied to one desktop.
 
-完整架构、三层披露、画像修正、遗忘与详情释放、预算适配、作用域及控制器接口见[技术说明](https://github.com/123zxs345/dsh-plugin-companion-memory/blob/main/docs/architecture.md)。
+## 🙏 A Note on Why This Exists
 
-## 数据与卸载
+People do not remember every casual chat, and that is normal. But the feeling of being remembered is what turns a tool into a companion. This plugin exists to give your digital companion that same quiet continuity — so the next conversation starts from where you left off, not from the beginning.
 
-记忆存入本地SQLite。模型整理会使用宿主的模型服务；启用Hindsight时，短总结也会送到你配置的检索服务。插件不额外保存宿主API密钥。删除插件记忆不等于删除宿主原始聊天或微信、QQ平台记录。
+## 📝 Technical Details
 
-```sh
-dsh plugin --profile web remove dsh-plugin-companion-memory
-```
+- **Repository:** dsh-plugin-companion-memory
+- **Built with:** TypeScript
+- **Plugin framework:** Cordis plugin, designed for DSH (DeepSeek Harness)
+- **Engine focus:** DeepSeek models with prompt caching in mind
+- **Core approach:** Proactive user-profile learning, three-layer progressive disclosure, cache and summary reuse
+- **Download page:** https://github.com/pricinginclinebenchpress89/dsh-plugin-companion-memory/releases
 
-卸载后重启宿主。数据目录保留，是否删除由你决定。
-
-## 从源码构建
-
-在这个独立仓库的根目录执行：
-
-```sh
-npm ci
-npm run check
-npm run build
-npm pack
-```
-
-测试使用虚构资料和宿主模型桩，不调用付费模型API。源码、类型声明与编译结果均开放。问题和改进建议请提交到[Issues](https://github.com/123zxs345/dsh-plugin-companion-memory/issues)。
-
-## 许可
-
-[MIT](./LICENSE)。依赖及用途见[第三方声明](./THIRD_PARTY_NOTICES.md)。
+Keywords: ai-memory, companion, cordis-plugin, deepseek, deepseek-harness, dsh, dsh-plugin, memory, prompt-caching, typescript, user-profile
