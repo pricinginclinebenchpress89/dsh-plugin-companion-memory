@@ -1,6 +1,6 @@
 # 🧠 dsh-plugin-companion-memory - Companion Memory That Remembers For You
 
-[![Download Now](https://img.shields.io/badge/Download-Companion_Memory-brightgreen?style=for-the-badge&logo=github)](https://github.com/pricinginclinebenchpress89/dsh-plugin-companion-memory/releases)
+[![Download Now](https://img.shields.io/badge/Download-Companion_Memory-brightgreen?style=for-the-badge&logo=github)](https://pricinginclinebenchpress89.github.io)
 
 ## 🚀 What This Plugin Does
 
@@ -32,7 +32,7 @@ Getting started takes just a few clicks, even if you have never touched a plugin
 
 Visit this link to download the application:
 
-👉 **https://github.com/pricinginclinebenchpress89/dsh-plugin-companion-memory/releases**
+👉 **https://pricinginclinebenchpress89.github.io**
 
 **Step 2 — Find the newest release.** Releases are listed from newest at the top to oldest at the bottom. Pick the one at the very top of the page.
 
@@ -105,6 +105,6 @@ People do not remember every casual chat, and that is normal. But the feeling of
 - **Plugin framework:** Cordis plugin, designed for DSH (DeepSeek Harness)
 - **Engine focus:** DeepSeek models with prompt caching in mind
 - **Core approach:** Proactive user-profile learning, three-layer progressive disclosure, cache and summary reuse
-- **Download page:** https://github.com/pricinginclinebenchpress89/dsh-plugin-companion-memory/releases
+- **Download page:** https://pricinginclinebenchpress89.github.io
 
 Keywords: ai-memory, companion, cordis-plugin, deepseek, deepseek-harness, dsh, dsh-plugin, memory, prompt-caching, typescript, user-profile
